@@ -191,13 +191,6 @@ footer b{color:var(--snow)}
     <div class="status" id="status" aria-live="polite"><strong>Načítavam…</strong><span></span></div>
   </header>
 
-  <div class="preview-bar" role="region" aria-label="Režim náhľadu">
-    <span>Režim náhľadu: vidíš všetky okienka. Zapína a vypína sa 5 ťuknutiami na logo ANT.</span>
-    <div class="btns">
-      <button class="btn" type="button" id="resetBtn">Zavrieť všetky okienka</button>
-      <button class="btn solid" type="button" id="previewOffBtn">Vypnúť náhľad</button>
-    </div>
-  </div>
 
   <div class="grid" id="grid" aria-label="Okienka adventného kalendára"></div>
 
@@ -277,50 +270,27 @@ footer b{color:var(--snow)}
     lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
   };
 
-  var DAYS = [
-    {t:"Výzva",i:"flame",h:"Bežecký pás do kopca",x:"Choď 30 minút na bežeckom páse so sklonom 20 % a rýchlosťou 5,0 km/h.",tip:"Na konci natoč displej pásu, aby bolo vidieť čas, sklon a rýchlosť.",p:1},
-    {t:"Výzva",i:"flame",h:"Veslovací trenažér",x:"Zavesluj 2000 m na veslovacom trenažéri. Tempo je na tebe.",tip:"Na konci natoč displej so vzdialenosťou 2000 m.",p:1},
-    {t:"Výzva",i:"flame",h:"Stairmaster",x:"Vyjdi 1000 schodov na stairmasteri.",tip:"Na konci natoč displej s počtom schodov.",p:1},
-    {t:"Výzva",i:"flame",h:"Plank",x:"Vydrž 3 minúty v planku na predlaktiach. Telo drž rovno, zadok nedvíhaj ani nepovoľuj.",tip:"Na videu nech bežia stopky.",p:1},
-    {t:"Výzva",i:"flame",h:"Rotoped",x:"Bicykluj 30 minút na rotopede.",tip:"Na konci natoč displej s časom.",p:1},
-    {t:"Výzva",i:"flame",h:"Sed-ľahy",x:"Sprav 100 sed-ľahov.",tip:"Môžeš ich rozdeliť do sérií, napríklad 5 × 20.",p:1},
-    {t:"Výzva",i:"flame",h:"15 000 krokov",x:"Prejdi za jeden deň 15 000 krokov.",tip:"Pošli screenshot krokov z mobilu alebo hodiniek.",p:1},
-    {t:"Výzva",i:"flame",h:"Airbike",x:"Vyšliapaj 50 kalórií na airbiku.",tip:"Na konci natoč displej s 50 kalóriami.",p:1},
-    {t:"Výzva",i:"flame",h:"SkiErg",x:"Odťahaj 500 m na SkiErgu.",tip:"Na konci natoč displej so vzdialenosťou.",p:1},
-    {t:"Výzva",i:"flame",h:"Sed o stenu",x:"Opri sa chrbtom o stenu a zosuň sa do sedu tak, aby kolená zvierali pravý uhol. Vydrž 2 minúty.",tip:"Na videu nech bežia stopky.",p:1},
-    {t:"Výzva",i:"flame",h:"Hrazda",x:"Vyber si jednu z dvoch možností: vis na hrazde 45 sekúnd, alebo zhyby. Ženy 5 zhybov, muži 10.",tip:"Pri vise nech na videu bežia stopky.",p:1},
-    {t:"Bonus",i:"gift",h:"Fit vianočná dobrota",x:"Upeč fit verziu vianočného pečiva alebo koláča.",tip:"Natoč, ako ho pečieš, a recept pošli do skupiny. Ostatní ti poďakujú.",p:1},
-    {t:"Výzva",i:"flame",h:"Výpady",x:"Sprav 100 výpadov, 50 na každú nohu.",tip:"Môžeš ich rozdeliť do sérií.",p:1},
-    {t:"Výzva",i:"flame",h:"Drepy",x:"Sprav 100 drepov.",tip:"Môžeš ich rozdeliť do sérií, napríklad 4 × 25.",p:1},
-    {t:"Výzva",i:"flame",h:"Burpees",x:"Sprav 50 burpees.",tip:"Môžeš ich rozdeliť do sérií.",p:1},
-    {t:"Výzva",i:"flame",h:"Švihadlo",x:"Sprav 100 skokov cez švihadlo.",tip:"Keď sa zasekneš, pokračuješ ďalej. Ráta sa každý skok, kde preskočíš švihadlo.",p:1},
-    {t:"Výzva",i:"flame",h:"Kliky",x:"Sprav kliky: ženy 50, muži 100.",tip:"Môžeš ich rozdeliť do sérií.",p:1},
-    {t:"Výzva",i:"flame",h:"Jumping jacky",x:"Sprav 100 jumping jackov, teda poskokov s roznožením a tlesknutím rúk nad hlavou.",tip:"Môžeš ich rozdeliť do sérií.",p:1},
-    {t:"Výzva",i:"flame",h:"Zdvihy nôh",x:"Ľahni si na chrbát, nohy vystri a dvíhaj ich do pravého uhla. Sprav 100 opakovaní.",tip:"Spodnú časť chrbta drž pritlačenú k zemi. Môžeš si to rozdeliť do sérií.",p:1},
-    {t:"Výzva",i:"flame",h:"3 kilometre",x:"Zabehni alebo prejdi 3 km. Vonku alebo na bežeckom páse.",tip:"Pošli screenshot z hodiniek, mobilu alebo displeja pásu.",p:1},
-    {t:"Výzva",i:"flame",h:"30 minút pohybu",x:"Hýb sa 30 minút v kuse, akokoľvek chceš: beh, bicykel, plávanie, korčuľovanie, tanec, prechádzka so psom.",tip:"Natoč kúsok aktivity a pošli screenshot s časom, ak ho máš.",p:1},
-    {t:"Výzva",i:"flame",h:"Kuchynský tréning",x:"Natoč 5 cvikov, ktoré sa dajú spraviť v kuchyni. Z každého sprav aspoň 10 opakovaní.",tip:"Použi linku, stoličku alebo hrnce s vodou. Najlepšie nápady ukážeme ostatným.",p:1},
-    {t:"Výzva",i:"flame",h:"Výskoky a výpady",x:"Sprav 50 drepov s výskokom a 50 výpadov, 25 na každú nohu.",tip:"Môžeš ich rozdeliť do sérií.",p:1},
-    {t:"Finále",i:"star",h:"Vianočné finále",x:"Tri kolá za sebou: 24 drepov, 24 klikov, 24 výpadov, 24 jumping jackov a 24 sekúnd plank.",tip:"Video pošli do 14:00, potom sa uzatvárajú body. Večer vyhlásim víťazov. Ďakujem, že ste do toho išli!",p:1}
-  ];
+  var DAYS = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob("W3sidCI6ICJWw716dmEiLCAiaSI6ICJmbGFtZSIsICJoIjogIkJlxb5lY2vDvSBww6FzIGRvIGtvcGNhIiwgIngiOiAiQ2hvxI8gMzAgbWluw7p0IG5hIGJlxb5lY2tvbSBww6FzZSBzbyBza2xvbm9tIDIwICUgYSByw71jaGxvc8Wlb3UgNSwwIGttL2guIiwgInRpcCI6ICJOYSBrb25jaSBuYXRvxI0gZGlzcGxlaiBww6FzdSwgYWJ5IGJvbG8gdmlkaWXFpSDEjWFzLCBza2xvbiBhIHLDvWNobG9zxaUuIiwgInAiOiAxfSwgeyJ0IjogIlbDvXp2YSIsICJpIjogImZsYW1lIiwgImgiOiAiVmVzbG92YWPDrSB0cmVuYcW+w6lyIiwgIngiOiAiWmF2ZXNsdWogMjAwMCBtIG5hIHZlc2xvdmFjb20gdHJlbmHFvsOpcmkuIFRlbXBvIGplIG5hIHRlYmUuIiwgInRpcCI6ICJOYSBrb25jaSBuYXRvxI0gZGlzcGxlaiBzbyB2emRpYWxlbm9zxaVvdSAyMDAwIG0uIiwgInAiOiAxfSwgeyJ0IjogIlbDvXp2YSIsICJpIjogImZsYW1lIiwgImgiOiAiU3RhaXJtYXN0ZXIiLCAieCI6ICJWeWpkaSAxMDAwIHNjaG9kb3YgbmEgc3RhaXJtYXN0ZXJpLiIsICJ0aXAiOiAiTmEga29uY2kgbmF0b8SNIGRpc3BsZWogcyBwb8SNdG9tIHNjaG9kb3YuIiwgInAiOiAxfSwgeyJ0IjogIlbDvXp2YSIsICJpIjogImZsYW1lIiwgImgiOiAiUGxhbmsiLCAieCI6ICJWeWRyxb4gMyBtaW7DunR5IHYgcGxhbmt1IG5hIHByZWRsYWt0aWFjaC4gVGVsbyBkcsW+IHJvdm5vLCB6YWRvayBuZWR2w61oYWogYW5pIG5lcG92b8S+dWouIiwgInRpcCI6ICJOYSB2aWRldSBuZWNoIGJlxb5pYSBzdG9wa3kuIiwgInAiOiAxfSwgeyJ0IjogIlbDvXp2YSIsICJpIjogImZsYW1lIiwgImgiOiAiUm90b3BlZCIsICJ4IjogIkJpY3lrbHVqIDMwIG1pbsO6dCBuYSByb3RvcGVkZS4iLCAidGlwIjogIk5hIGtvbmNpIG5hdG/EjSBkaXNwbGVqIHMgxI1hc29tLiIsICJwIjogMX0sIHsidCI6ICJWw716dmEiLCAiaSI6ICJmbGFtZSIsICJoIjogIlNlZC3EvmFoeSIsICJ4IjogIlNwcmF2IDEwMCBzZWQtxL5haG92LiIsICJ0aXAiOiAiTcO0xb5lxaEgaWNoIHJvemRlbGnFpSBkbyBzw6lyacOtLCBuYXByw61rbGFkIDUgw5cgMjAuIiwgInAiOiAxfSwgeyJ0IjogIlbDvXp2YSIsICJpIjogImZsYW1lIiwgImgiOiAiMTUgMDAwIGtyb2tvdiIsICJ4IjogIlByZWpkaSB6YSBqZWRlbiBkZcWIIDE1IDAwMCBrcm9rb3YuIiwgInRpcCI6ICJQb8WhbGkgc2NyZWVuc2hvdCBrcm9rb3YgeiBtb2JpbHUgYWxlYm8gaG9kaW5pZWsuIiwgInAiOiAxfSwgeyJ0IjogIlbDvXp2YSIsICJpIjogImZsYW1lIiwgImgiOiAiQWlyYmlrZSIsICJ4IjogIlZ5xaFsaWFwYWogNTAga2Fsw7NyacOtIG5hIGFpcmJpa3UuIiwgInRpcCI6ICJOYSBrb25jaSBuYXRvxI0gZGlzcGxlaiBzIDUwIGthbMOzcmlhbWkuIiwgInAiOiAxfSwgeyJ0IjogIlbDvXp2YSIsICJpIjogImZsYW1lIiwgImgiOiAiU2tpRXJnIiwgIngiOiAiT2TFpWFoYWogNTAwIG0gbmEgU2tpRXJndS4iLCAidGlwIjogIk5hIGtvbmNpIG5hdG/EjSBkaXNwbGVqIHNvIHZ6ZGlhbGVub3PFpW91LiIsICJwIjogMX0sIHsidCI6ICJWw716dmEiLCAiaSI6ICJmbGFtZSIsICJoIjogIlNlZCBvIHN0ZW51IiwgIngiOiAiT3ByaSBzYSBjaHJidG9tIG8gc3RlbnUgYSB6b3N1xYggc2EgZG8gc2VkdSB0YWssIGFieSBrb2xlbsOhIHp2aWVyYWxpIHByYXbDvSB1aG9sLiBWeWRyxb4gMiBtaW7DunR5LiIsICJ0aXAiOiAiTmEgdmlkZXUgbmVjaCBiZcW+aWEgc3RvcGt5LiIsICJwIjogMX0sIHsidCI6ICJWw716dmEiLCAiaSI6ICJmbGFtZSIsICJoIjogIkhyYXpkYSIsICJ4IjogIlZ5YmVyIHNpIGplZG51IHogZHZvY2ggbW/Fvm5vc3TDrTogdmlzIG5hIGhyYXpkZSA0NSBzZWvDum5kLCBhbGVibyB6aHlieS4gxb1lbnkgNSB6aHlib3YsIG11xb5pIDEwLiIsICJ0aXAiOiAiUHJpIHZpc2UgbmVjaCBuYSB2aWRldSBiZcW+aWEgc3RvcGt5LiIsICJwIjogMX0sIHsidCI6ICJCb251cyIsICJpIjogImdpZnQiLCAiaCI6ICJGaXQgdmlhbm/EjW7DoSBkb2Jyb3RhIiwgIngiOiAiVXBlxI0gZml0IHZlcnppdSB2aWFub8SNbsOpaG8gcGXEjWl2YSBhbGVibyBrb2zDocSNYS4iLCAidGlwIjogIk5hdG/EjSwgYWtvIGhvIHBlxI1pZcWhLCBhIHJlY2VwdCBwb8WhbGkgZG8gc2t1cGlueS4gT3N0YXRuw60gdGkgcG/Ej2FrdWrDui4iLCAicCI6IDF9LCB7InQiOiAiVsO9enZhIiwgImkiOiAiZmxhbWUiLCAiaCI6ICJWw71wYWR5IiwgIngiOiAiU3ByYXYgMTAwIHbDvXBhZG92LCA1MCBuYSBrYcW+ZMO6IG5vaHUuIiwgInRpcCI6ICJNw7TFvmXFoSBpY2ggcm96ZGVsacWlIGRvIHPDqXJpw60uIiwgInAiOiAxfSwgeyJ0IjogIlbDvXp2YSIsICJpIjogImZsYW1lIiwgImgiOiAiRHJlcHkiLCAieCI6ICJTcHJhdiAxMDAgZHJlcG92LiIsICJ0aXAiOiAiTcO0xb5lxaEgaWNoIHJvemRlbGnFpSBkbyBzw6lyacOtLCBuYXByw61rbGFkIDQgw5cgMjUuIiwgInAiOiAxfSwgeyJ0IjogIlbDvXp2YSIsICJpIjogImZsYW1lIiwgImgiOiAiQnVycGVlcyIsICJ4IjogIlNwcmF2IDUwIGJ1cnBlZXMuIiwgInRpcCI6ICJNw7TFvmXFoSBpY2ggcm96ZGVsacWlIGRvIHPDqXJpw60uIiwgInAiOiAxfSwgeyJ0IjogIlbDvXp2YSIsICJpIjogImZsYW1lIiwgImgiOiAixaB2aWhhZGxvIiwgIngiOiAiU3ByYXYgMTAwIHNrb2tvdiBjZXogxaF2aWhhZGxvLiIsICJ0aXAiOiAiS2XEjyBzYSB6YXNla25lxaEsIHBva3JhxI11amXFoSDEj2FsZWouIFLDoXRhIHNhIGthxb5kw70gc2tvaywga2RlIHByZXNrb8SNw63FoSDFoXZpaGFkbG8uIiwgInAiOiAxfSwgeyJ0IjogIlbDvXp2YSIsICJpIjogImZsYW1lIiwgImgiOiAiS2xpa3kiLCAieCI6ICJTcHJhdiBrbGlreTogxb5lbnkgNTAsIG11xb5pIDEwMC4iLCAidGlwIjogIk3DtMW+ZcWhIGljaCByb3pkZWxpxaUgZG8gc8OpcmnDrS4iLCAicCI6IDF9LCB7InQiOiAiVsO9enZhIiwgImkiOiAiZmxhbWUiLCAiaCI6ICJKdW1waW5nIGphY2t5IiwgIngiOiAiU3ByYXYgMTAwIGp1bXBpbmcgamFja292LCB0ZWRhIHBvc2tva292IHMgcm96bm/FvmVuw61tIGEgdGxlc2tudXTDrW0gcsO6ayBuYWQgaGxhdm91LiIsICJ0aXAiOiAiTcO0xb5lxaEgaWNoIHJvemRlbGnFpSBkbyBzw6lyacOtLiIsICJwIjogMX0sIHsidCI6ICJWw716dmEiLCAiaSI6ICJmbGFtZSIsICJoIjogIlpkdmloeSBuw7RoIiwgIngiOiAixL1haG5pIHNpIG5hIGNocmLDoXQsIG5vaHkgdnlzdHJpIGEgZHbDrWhhaiBpY2ggZG8gcHJhdsOpaG8gdWhsYS4gU3ByYXYgMTAwIG9wYWtvdmFuw60uIiwgInRpcCI6ICJTcG9kbsO6IMSNYXPFpSBjaHJidGEgZHLFviBwcml0bGHEjWVuw7ogayB6ZW1pLiBNw7TFvmXFoSBzaSB0byByb3pkZWxpxaUgZG8gc8OpcmnDrS4iLCAicCI6IDF9LCB7InQiOiAiVsO9enZhIiwgImkiOiAiZmxhbWUiLCAiaCI6ICIzIGtpbG9tZXRyZSIsICJ4IjogIlphYmVobmkgYWxlYm8gcHJlamRpIDMga20uIFZvbmt1IGFsZWJvIG5hIGJlxb5lY2tvbSBww6FzZS4iLCAidGlwIjogIlBvxaFsaSBzY3JlZW5zaG90IHogaG9kaW5pZWssIG1vYmlsdSBhbGVibyBkaXNwbGVqYSBww6FzdS4iLCAicCI6IDF9LCB7InQiOiAiVsO9enZhIiwgImkiOiAiZmxhbWUiLCAiaCI6ICIzMCBtaW7DunQgcG9oeWJ1IiwgIngiOiAiSMO9YiBzYSAzMCBtaW7DunQgdiBrdXNlLCBha29rb8S+dmVrIGNoY2XFoTogYmVoLCBiaWN5a2VsLCBwbMOhdmFuaWUsIGtvcsSNdcS+b3ZhbmllLCB0YW5lYywgcHJlY2jDoWR6a2Egc28gcHNvbS4iLCAidGlwIjogIk5hdG/EjSBrw7pzb2sgYWt0aXZpdHkgYSBwb8WhbGkgc2NyZWVuc2hvdCBzIMSNYXNvbSwgYWsgaG8gbcOhxaEuIiwgInAiOiAxfSwgeyJ0IjogIlbDvXp2YSIsICJpIjogImZsYW1lIiwgImgiOiAiS3VjaHluc2vDvSB0csOpbmluZyIsICJ4IjogIk5hdG/EjSA1IGN2aWtvdiwga3RvcsOpIHNhIGRhasO6IHNwcmF2acWlIHYga3VjaHluaS4gWiBrYcW+ZMOpaG8gc3ByYXYgYXNwb8WIIDEwIG9wYWtvdmFuw60uIiwgInRpcCI6ICJQb3XFvmkgbGlua3UsIHN0b2xpxI1rdSBhbGVibyBocm5jZSBzIHZvZG91LiBOYWpsZXDFoWllIG7DoXBhZHkgdWvDocW+ZW1lIG9zdGF0bsO9bS4iLCAicCI6IDF9LCB7InQiOiAiVsO9enZhIiwgImkiOiAiZmxhbWUiLCAiaCI6ICJWw71za29reSBhIHbDvXBhZHkiLCAieCI6ICJTcHJhdiA1MCBkcmVwb3YgcyB2w71za29rb20gYSA1MCB2w71wYWRvdiwgMjUgbmEga2HFvmTDuiBub2h1LiIsICJ0aXAiOiAiTcO0xb5lxaEgaWNoIHJvemRlbGnFpSBkbyBzw6lyacOtLiIsICJwIjogMX0sIHsidCI6ICJGaW7DoWxlIiwgImkiOiAic3RhciIsICJoIjogIlZpYW5vxI1uw6kgZmluw6FsZSIsICJ4IjogIlRyaSBrb2zDoSB6YSBzZWJvdTogMjQgZHJlcG92LCAyNCBrbGlrb3YsIDI0IHbDvXBhZG92LCAyNCBqdW1waW5nIGphY2tvdiBhIDI0IHNla8O6bmQgcGxhbmsuIiwgInRpcCI6ICJWaWRlbyBwb8WhbGkgZG8gMTQ6MDAsIHBvdG9tIHNhIHV6YXR2w6FyYWrDuiBib2R5LiBWZcSNZXIgdnlobMOhc2ltIHbDrcWlYXpvdi4gxI5ha3VqZW0sIMW+ZSBzdGUgZG8gdG9obyBpxaFsaSEiLCAicCI6IDF9XQ=="), function(c){ return c.charCodeAt(0); })));
   var ORDER = [7,15,2,21,11,18,4,23,9,1,14,20,6,12,17,3,24,10,19,8,13,22,5,16];
   var LEAVES = ["var(--pine)","var(--berry)","var(--night)"];
 
   function load(k,f){try{var v=localStorage.getItem(k);return v===null?f:JSON.parse(v);}catch(e){return f;}}
   function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 
-  var preview = !!load("antAdventPreview",false);
+  var preview = false;
+  try{ localStorage.removeItem("antAdventPreview"); }catch(e){}
   var opened = load("antAdventOpened",[]);
   if(!Array.isArray(opened)) opened = [];
 
+  var clockOffset = 0, timeKnown = false;
   function today(){
-    var parts = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Bratislava",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+    var parts = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Bratislava",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(Date.now()+clockOffset));
     var o = {};
     parts.forEach(function(p){ if(p.type!=="literal") o[p.type]=parseInt(p.value,10); });
     return {y:o.year,m:o.month,d:o.day};
   }
   function unlocked(day){
-    if(preview) return true;
+    if(!timeKnown) return false;
     var t = today();
     if(t.y>YEAR) return true;
     return t.y===YEAR && t.m===12 && t.d>=day;
@@ -439,23 +409,6 @@ footer b{color:var(--snow)}
     setTimeout(function(){ openSheet(day); }, reduce ? 0 : 700);
   });
 
-  /* Preview mode: 5 taps on logo */
-  var taps = 0, tapTimer;
-  document.getElementById("logo").addEventListener("click", function(){
-    taps++;
-    clearTimeout(tapTimer);
-    tapTimer = setTimeout(function(){ taps = 0; }, 1500);
-    if(taps>=5){ taps = 0; setPreview(!preview); }
-  });
-  function setPreview(on){
-    preview = on; save("antAdventPreview", on); render();
-    toast(on ? "Náhľad zapnutý: vidíš všetky okienka" : "Náhľad vypnutý");
-  }
-  document.getElementById("previewOffBtn").addEventListener("click", function(){ setPreview(false); });
-  document.getElementById("resetBtn").addEventListener("click", function(){
-    opened = []; save("antAdventOpened", opened); render(); toast("Všetky okienka sú znova zatvorené");
-  });
-
   /* Snow */
   var sc = document.getElementById("snow"), sx = sc.getContext("2d"), flakes = [], W = 0, H = 0, dpr = 1;
   function size(){
@@ -507,6 +460,17 @@ footer b{color:var(--snow)}
   }
 
   render();
+  function useTime(serverMs){
+    if(timeKnown) return;
+    if(serverMs && !isNaN(serverMs)) clockOffset = serverMs - Date.now();
+    timeKnown = true; render();
+  }
+  try{
+    fetch("/?t=" + Date.now(), {method:"HEAD", cache:"no-store"})
+      .then(function(r){ var d = r.headers.get("Date"); useTime(d ? Date.parse(d) : 0); })
+      .catch(function(){ useTime(0); });
+  }catch(e){ useTime(0); }
+  setTimeout(function(){ useTime(0); }, 4000);
 })();
 </script>
 </body>
