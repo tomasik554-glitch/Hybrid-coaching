@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adventná výzva | Hybrid Coaching</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: winter-night single theme; glowing ANT wordmark header, 24 shuffled doors, then how-to, prizes, rules */
+:root{
+  --bg:#0a1620;
+  --bg-2:#10212f;
+  --pine:#163d33;
+  --berry:#7f2626;
+  --night:#1c2e48;
+  --gold:#e2b24f;
+  --gold-soft:rgba(226,178,79,.38);
+  --snow:#f3f6f8;
+  --muted:#9cb0bf;
+  --line:rgba(243,246,248,.13);
+  --display:"Anton", Impact, "Arial Narrow", sans-serif;
+  --body:"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background-color:var(--bg);
+  background-image:radial-gradient(ellipse 120% 60% at 50% 0%, #15304a 0%, var(--bg) 65%);
+  background-attachment:fixed;
+  color:var(--snow);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+#snow,#confetti{position:fixed;inset:0;pointer-events:none}
+#snow{z-index:0}
+#confetti{z-index:30}
+main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:28px 16px 56px;display:grid;gap:44px}
+
+/* Header */
+header{display:grid;justify-items:center;text-align:center;gap:10px}
+.wordmark{
+  appearance:none;border:0;background:none;padding:0;cursor:default;
+  font-family:var(--display);font-size:clamp(72px,20vw,132px);line-height:.88;letter-spacing:.08em;
+  color:#fff;
+  text-shadow:0 0 14px rgba(255,255,255,.6),0 0 40px rgba(170,205,255,.35);
+  -webkit-tap-highlight-color:transparent;user-select:none;
+}
+.eyebrow{font-weight:800;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,7vw,46px);line-height:1.05;letter-spacing:.02em;margin:0;text-wrap:balance}
+.lede{margin:0;max-width:34em;color:var(--muted);text-wrap:balance}
+.status{
+  margin-top:6px;display:inline-grid;gap:2px;padding:12px 18px;border-radius:14px;
+  background:rgba(16,33,47,.75);border:1px solid var(--gold-soft);
+}
+.status strong{font-size:17px}
+.status span{font-size:14px;color:var(--muted)}
+.pill-preview{display:none;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--bg);background:var(--gold);padding:3px 10px;border-radius:99px}
+body.preview .pill-preview{display:inline-block}
+
+.preview-bar{display:none;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  padding:12px 14px;border-radius:12px;border:1px dashed var(--gold);background:rgba(226,178,79,.08);font-size:14px}
+body.preview .preview-bar{display:flex}
+.preview-bar .btns{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Buttons */
+.btn{appearance:none;font:inherit;font-weight:700;font-size:14px;cursor:pointer;border-radius:10px;padding:9px 14px;
+  border:1px solid var(--gold);background:transparent;color:var(--gold)}
+.btn.solid{background:var(--gold);color:var(--bg)}
+.btn:focus-visible,.door:focus-visible,.close:focus-visible{outline:3px solid var(--snow);outline-offset:3px}
+
+/* Doors */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (min-width:640px){.grid{grid-template-columns:repeat(6,1fr);gap:14px}}
+.door{
+  appearance:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;
+  position:relative;aspect-ratio:4/5;border-radius:10px;perspective:700px;
+  background:transparent;-webkit-tap-highlight-color:transparent;
+}
+.inside{
+  position:absolute;inset:0;border-radius:10px;display:grid;place-content:center;justify-items:center;gap:6px;
+  background:linear-gradient(160deg,#0e2131,#08121a);box-shadow:inset 0 0 0 1px var(--line),inset 0 6px 16px rgba(0,0,0,.55);
+  color:var(--gold);padding:6px;
+}
+.inside svg{width:28px;height:28px}
+.inside small{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--snow);opacity:.85}
+.leaf{
+  position:absolute;inset:0;border-radius:10px;display:grid;place-items:center;
+  transform-origin:left center;transform:rotateY(0deg);
+  transition:transform .95s cubic-bezier(.22,.9,.24,1),box-shadow .95s,filter .3s;
+  background:var(--leaf);box-shadow:0 6px 14px rgba(0,0,0,.38);
+}
+.leaf::before{content:"";position:absolute;inset:6px;border:1px solid var(--gold-soft);border-radius:6px}
+.leaf::after{content:"";position:absolute;right:9px;top:50%;width:5px;height:5px;margin-top:-2px;border-radius:50%;background:var(--gold);opacity:.8}
+.num{position:relative;font-family:var(--display);font-size:clamp(28px,8vw,44px);line-height:1;color:var(--gold);text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.lock{position:absolute;left:10px;bottom:9px;width:13px;height:13px;color:var(--snow);opacity:.55}
+.door.unlocked .lock{display:none}
+.door.locked .leaf{filter:saturate(.65) brightness(.82)}
+.door.open .leaf{transform:rotateY(-108deg);box-shadow:-10px 4px 16px rgba(0,0,0,.45)}
+.door.today .leaf{animation:glow 2.2s ease-in-out infinite}
+.door.today.open .leaf{animation:none}
+@keyframes glow{
+  0%,100%{box-shadow:0 0 0 2px var(--gold),0 0 12px rgba(226,178,79,.35)}
+  50%{box-shadow:0 0 0 2px var(--gold),0 0 30px rgba(226,178,79,.75)}
+}
+.door.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+
+/* Sections */
+section{display:grid;gap:16px}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,6vw,34px);letter-spacing:.02em;line-height:1.1;margin:0;text-wrap:balance}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:600px){.steps{grid-template-columns:1fr}}
+.step{padding:16px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line);display:grid;gap:6px;align-content:start}
+.step b{font-family:var(--display);font-weight:400;font-size:28px;color:var(--gold);line-height:1}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.step p strong{color:var(--snow)}
+.tags{font-weight:800;color:var(--snow)}
+
+.prizes{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.prizes li{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line)}
+.prizes li.first{border-color:var(--gold);background:linear-gradient(100deg,rgba(226,178,79,.14),var(--bg-2) 60%)}
+.place{font-family:var(--display);font-size:30px;color:var(--gold);line-height:1;text-align:center}
+.prizes strong{display:block}
+.prizes span{color:var(--muted);font-size:14px}
+
+.rules{margin:0;padding-left:22px;display:grid;gap:8px;max-width:40em}
+.rules li::marker{color:var(--gold);font-weight:800}
+.rules li{color:#d9e2e8}
+.note{color:var(--muted);font-size:14px;margin:0}
+
+footer{text-align:center;color:var(--muted);font-size:13px;display:grid;gap:4px;padding-top:8px;border-top:1px solid var(--line)}
+footer b{color:var(--snow)}
+
+/* Sheet */
+.backdrop{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:rgba(3,8,12,.72);padding:0}
+.backdrop.show{display:flex}
+@media (min-width:640px){.backdrop{align-items:center;padding:16px}}
+.sheet{
+  position:relative;width:min(560px,100%);max-height:92%;overflow:auto;
+  background:linear-gradient(180deg,#132a3c,var(--bg-2) 40%);border:1px solid var(--gold-soft);
+  border-radius:20px 20px 0 0;padding:24px 20px 28px;display:grid;gap:14px;
+  animation:up .5s cubic-bezier(.2,.9,.2,1);
+}
+@media (min-width:640px){.sheet{border-radius:20px}}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-right:44px}
+.sheet-date{font-family:var(--display);font-size:20px;color:var(--gold);letter-spacing:.03em}
+.chip{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--snow)}
+.chip.bonus{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.chip.gift{background:var(--berry);border-color:var(--berry)}
+.sheet h3{font-family:var(--display);font-weight:400;font-size:clamp(30px,8vw,40px);line-height:1.05;margin:0;text-wrap:balance}
+.sheet p{margin:0;color:#dde6ec}
+.points{justify-self:start;font-weight:800;font-size:15px;padding:6px 12px;border-radius:10px;background:rgba(226,178,79,.15);color:var(--gold)}
+.tip{font-size:14px;color:var(--muted)!important}
+.hc{padding:10px 12px;border-radius:10px;border-left:3px solid var(--berry);background:rgba(127,38,38,.22);font-size:15px}
+.hc b{color:#ff9b8f;letter-spacing:.06em}
+.howto{display:grid;gap:10px;padding:14px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid var(--line)}
+.howto p{font-size:14px;color:var(--muted)}
+.howto .row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--snow);font-size:20px;line-height:1;cursor:pointer}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:40;
+  background:var(--snow);color:var(--bg);font-weight:700;font-size:14px;padding:10px 16px;border-radius:12px;
+  transition:opacity .25s,transform .25s;max-width:calc(100% - 32px);text-align:center;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion: reduce){
+  .leaf{transition:none}
+  .door.today .leaf,.door.shake,.sheet{animation:none}
+  #snow{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<main>
+  <header>
+    <button class="wordmark" id="logo" type="button" aria-label="Ant Fitgym">ANT</button>
+    <div class="eyebrow">Ant Fitgym · Prešov <span class="pill-preview">NÁHĽAD</span></div>
+    <h1>Adventná výzva 2026</h1>
+    <p class="lede">24 okienok a 24 výziev do Vianoc. Len pre mojich klientov na osobných tréningoch.</p>
+    <div class="status" id="status" aria-live="polite"><strong>Načítavam…</strong><span></span></div>
+  </header>
+
+  <div class="preview-bar" role="region" aria-label="Režim náhľadu">
+    <span>Režim náhľadu: vidíš všetky okienka. Zapína a vypína sa 5 ťuknutiami na logo ANT.</span>
+    <div class="btns">
+      <button class="btn" type="button" id="resetBtn">Zavrieť všetky okienka</button>
+      <button class="btn solid" type="button" id="previewOffBtn">Vypnúť náhľad</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid" aria-label="Okienka adventného kalendára"></div>
+
+  <section aria-labelledby="h-how">
+    <h2 id="h-how">Ako sa zapojiť</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><p><strong>Otvor okienko.</strong> Každý deň od 1. do 24. decembra sa otvorí jedno nové.</p></div>
+      <div class="step"><b>2</b><p><strong>Splň výzvu a natoč ju.</strong> Bez videa sa výzva neráta.</p></div>
+      <div class="step"><b>3</b><p><strong>Ukáž video trénerovi</strong> alebo ho pošli do spoločnej skupiny, nech motivuješ aj ostatných.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-prizes">
+    <h2 id="h-prizes">Čo môžeš vyhrať</h2>
+    <ol class="prizes">
+      <li class="first"><div class="place">1.</div><div><strong>Proteín</strong><span>pre toho, kto nazbiera najviac bodov</span></div></li>
+      <li><div class="place">2.</div><div><strong>Kreatín 0,5 kg</strong></div></li>
+      <li><div class="place">3.</div><div><strong>3 proteínové tyčinky</strong><span>podľa vlastného výberu</span></div></li>
+      <li><div class="place">4.</div><div><strong>Proteínový drink</strong></div></li>
+      <li><div class="place">5.</div><div><strong>Šejker</strong></div></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-rules">
+    <h2 id="h-rules">Pravidlá</h2>
+    <ol class="rules">
+      <li>Výzva je pre klientov, ktorí chodia na osobné tréningy s Tomášom.</li>
+      <li>Od 1. do 24. decembra sa každý deň otvorí nové okienko s jednou výzvou.</li>
+      <li>Každú výzvu si natoč. Video ukáž trénerovi alebo ho pošli do spoločnej skupiny, aby si motivoval aj ostatných. Bez videa sa výzva neráta.</li>
+      <li>Za každú splnenú výzvu dostaneš 1 bod. Spolu môžeš získať 24 bodov.</li>
+      <li>Zmeškané výzvy môžeš dohnať, najneskôr do 24. decembra do 14:00.</li>
+      <li>Pri cvikoch so 100 opakovaniami si ich môžeš rozdeliť do sérií počas dňa.</li>
+      <li>Výzvy na strojoch (bežecký pás, veslovací trenažér, stairmaster, rotoped, airbike, SkiErg) sprav vo fitku a natoč aj displej stroja.</li>
+      <li>Body počíta tréner. Priebežné poradie pošlem každú nedeľu do skupiny.</li>
+      <li>Pri rovnakom počte bodov rozhoduje žrebovanie.</li>
+      <li>Cvič v rámci svojich možností. Keď niečo bolí, prestaň. Žiadny bod za to nestojí.</li>
+      <li>Víťazov vyhlásim 24. decembra večer v skupine. Ceny si vyzdvihneš na recepcii Ant Fitgym.</li>
+    </ol>
+    <p class="note">Chceš sa pochváliť aj na Instagrame? Označ @coch_big, @ant_fitgym a @hybrid_coaching_sk a pridaj #AntAdvent. Je to dobrovoľné. Ceny nie je možné vymeniť za peniaze.</p>
+  </section>
+
+  <footer>
+    <div><b>Ant Fitgym</b> · Prešov</div>
+    <div>Tréner Bc. Tomáš Čorba · @coch_big</div>
+  </footer>
+</main>
+
+<div class="backdrop" id="backdrop">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button class="close" type="button" id="closeBtn" aria-label="Zavrieť">×</button>
+    <div class="sheet-top"><span class="sheet-date" id="sheetDate"></span><span class="chip" id="sheetChip"></span></div>
+    <h3 id="sheetTitle"></h3>
+    <p id="sheetText"></p>
+    <p class="tip" id="sheetTip"></p>
+    <p class="hc" id="sheetHc"></p>
+    <span class="points" id="sheetPts"></span>
+    <div class="howto" id="howto">
+      <p><strong style="color:var(--snow)">Natoč video</strong> a ukáž ho trénerovi alebo ho pošli do spoločnej skupiny.</p>
+      <div class="row">
+        <span class="tags" style="font-size:13px;font-weight:700;color:var(--muted)">Na IG dobrovoľne: @coch_big @ant_fitgym @hybrid_coaching_sk #AntAdvent</span>
+        <button class="btn" type="button" id="copyBtn">Kopírovať</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var YEAR = 2026;
+  var ICONS = {
+    flame:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2-4.6.3 1.6 1.2 2.6 2.2 2.6C11 8 11.5 5.5 12 3z"/></svg>',
+    star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
+    gift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12M12 8.5c-1.5-3-5-3.5-5-1.2 0 1.2 2.5 1.2 5 1.2zm0 0c1.5-3 5-3.5 5-1.2 0 1.2-2.5 1.2-5 1.2z"/></svg>',
+    lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
+  };
+
+  var DAYS = [
+    {t:"Výzva",i:"flame",h:"Bežecký pás do kopca",x:"Choď 30 minút na bežeckom páse so sklonom 20 % a rýchlosťou 5,0 km/h.",tip:"Na konci natoč displej pásu, aby bolo vidieť čas, sklon a rýchlosť.",p:1},
+    {t:"Výzva",i:"flame",h:"Veslovací trenažér",x:"Zavesluj 2000 m na veslovacom trenažéri. Tempo je na tebe.",tip:"Na konci natoč displej so vzdialenosťou 2000 m.",p:1},
+    {t:"Výzva",i:"flame",h:"Stairmaster",x:"Vyjdi 1000 schodov na stairmasteri.",tip:"Na konci natoč displej s počtom schodov.",p:1},
+    {t:"Výzva",i:"flame",h:"Plank",x:"Vydrž 3 minúty v planku na predlaktiach. Telo drž rovno, zadok nedvíhaj ani nepovoľuj.",tip:"Na videu nech bežia stopky.",p:1},
+    {t:"Výzva",i:"flame",h:"Rotoped",x:"Bicykluj 30 minút na rotopede.",tip:"Na konci natoč displej s časom.",p:1},
+    {t:"Výzva",i:"flame",h:"Sed-ľahy",x:"Sprav 100 sed-ľahov.",tip:"Môžeš ich rozdeliť do sérií, napríklad 5 × 20.",p:1},
+    {t:"Výzva",i:"flame",h:"15 000 krokov",x:"Prejdi za jeden deň 15 000 krokov.",tip:"Pošli screenshot krokov z mobilu alebo hodiniek.",p:1},
+    {t:"Výzva",i:"flame",h:"Airbike",x:"Vyšliapaj 50 kalórií na airbiku.",tip:"Na konci natoč displej s 50 kalóriami.",p:1},
+    {t:"Výzva",i:"flame",h:"SkiErg",x:"Odťahaj 500 m na SkiErgu.",tip:"Na konci natoč displej so vzdialenosťou.",p:1},
+    {t:"Výzva",i:"flame",h:"Sed o stenu",x:"Opri sa chrbtom o stenu a zosuň sa do sedu tak, aby kolená zvierali pravý uhol. Vydrž 2 minúty.",tip:"Na videu nech bežia stopky.",p:1},
+    {t:"Výzva",i:"flame",h:"Hrazda",x:"Vyber si jednu z dvoch možností: vis na hrazde 45 sekúnd, alebo zhyby. Ženy 5 zhybov, muži 10.",tip:"Pri vise nech na videu bežia stopky.",p:1},
+    {t:"Bonus",i:"gift",h:"Fit vianočná dobrota",x:"Upeč fit verziu vianočného pečiva alebo koláča.",tip:"Natoč, ako ho pečieš, a recept pošli do skupiny. Ostatní ti poďakujú.",p:1},
+    {t:"Výzva",i:"flame",h:"Výpady",x:"Sprav 100 výpadov, 50 na každú nohu.",tip:"Môžeš ich rozdeliť do sérií.",p:1},
+    {t:"Výzva",i:"flame",h:"Drepy",x:"Sprav 100 drepov.",tip:"Môžeš ich rozdeliť do sérií, napríklad 4 × 25.",p:1},
+    {t:"Výzva",i:"flame",h:"Burpees",x:"Sprav 50 burpees.",tip:"Môžeš ich rozdeliť do sérií.",p:1},
+    {t:"Výzva",i:"flame",h:"Švihadlo",x:"Sprav 100 skokov cez švihadlo.",tip:"Keď sa zasekneš, pokračuješ ďalej. Ráta sa každý skok, kde preskočíš švihadlo.",p:1},
+    {t:"Výzva",i:"flame",h:"Kliky",x:"Sprav kliky: ženy 50, muži 100.",tip:"Môžeš ich rozdeliť do sérií.",p:1},
+    {t:"Výzva",i:"flame",h:"Jumping jacky",x:"Sprav 100 jumping jackov, teda poskokov s roznožením a tlesknutím rúk nad hlavou.",tip:"Môžeš ich rozdeliť do sérií.",p:1},
+    {t:"Výzva",i:"flame",h:"Zdvihy nôh",x:"Ľahni si na chrbát, nohy vystri a dvíhaj ich do pravého uhla. Sprav 100 opakovaní.",tip:"Spodnú časť chrbta drž pritlačenú k zemi. Môžeš si to rozdeliť do sérií.",p:1},
+    {t:"Výzva",i:"flame",h:"3 kilometre",x:"Zabehni alebo prejdi 3 km. Vonku alebo na bežeckom páse.",tip:"Pošli screenshot z hodiniek, mobilu alebo displeja pásu.",p:1},
+    {t:"Výzva",i:"flame",h:"30 minút pohybu",x:"Hýb sa 30 minút v kuse, akokoľvek chceš: beh, bicykel, plávanie, korčuľovanie, tanec, prechádzka so psom.",tip:"Natoč kúsok aktivity a pošli screenshot s časom, ak ho máš.",p:1},
+    {t:"Výzva",i:"flame",h:"Kuchynský tréning",x:"Natoč 5 cvikov, ktoré sa dajú spraviť v kuchyni. Z každého sprav aspoň 10 opakovaní.",tip:"Použi linku, stoličku alebo hrnce s vodou. Najlepšie nápady ukážeme ostatným.",p:1},
+    {t:"Výzva",i:"flame",h:"Výskoky a výpady",x:"Sprav 50 drepov s výskokom a 50 výpadov, 25 na každú nohu.",tip:"Môžeš ich rozdeliť do sérií.",p:1},
+    {t:"Finále",i:"star",h:"Vianočné finále",x:"Tri kolá za sebou: 24 drepov, 24 klikov, 24 výpadov, 24 jumping jackov a 24 sekúnd plank.",tip:"Video pošli do 14:00, potom sa uzatvárajú body. Večer vyhlásim víťazov. Ďakujem, že ste do toho išli!",p:1}
+  ];
+  var ORDER = [7,15,2,21,11,18,4,23,9,1,14,20,6,12,17,3,24,10,19,8,13,22,5,16];
+  var LEAVES = ["var(--pine)","var(--berry)","var(--night)"];
+
+  function load(k,f){try{var v=localStorage.getItem(k);return v===null?f:JSON.parse(v);}catch(e){return f;}}
+  function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+
+  var preview = !!load("antAdventPreview",false);
+  var opened = load("antAdventOpened",[]);
+  if(!Array.isArray(opened)) opened = [];
+
+  function today(){
+    var parts = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Bratislava",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+    var o = {};
+    parts.forEach(function(p){ if(p.type!=="literal") o[p.type]=parseInt(p.value,10); });
+    return {y:o.year,m:o.month,d:o.day};
+  }
+  function unlocked(day){
+    if(preview) return true;
+    var t = today();
+    if(t.y>YEAR) return true;
+    return t.y===YEAR && t.m===12 && t.d>=day;
+  }
+  function dayWord(n){ return n===1?"deň":(n>=2&&n<=4?"dni":"dní"); }
+
+  var grid = document.getElementById("grid");
+  var statusEl = document.getElementById("status");
+
+  function renderStatus(){
+    var t = today();
+    var start = Date.UTC(YEAR,11,1), now = Date.UTC(t.y,t.m-1,t.d);
+    var diff = Math.round((start-now)/864e5);
+    var a, b;
+    if(diff>0){ a = "Kalendár sa otvorí 1. decembra"; b = "Zostáva " + diff + " " + dayWord(diff); }
+    else if(t.y===YEAR && t.m===12 && t.d<=23){ a = "Dnes je " + t.d + ". december"; b = "Otvor okienko č. " + t.d; }
+    else if(t.y===YEAR && t.m===12 && t.d===24){ a = "Štedrý deň"; b = "Otvor posledné okienko: Vianočné finále"; }
+    else { a = "Adventná výzva 2026 skončila"; b = "Ďakujem všetkým, čo sa zapojili"; }
+    statusEl.innerHTML = "<strong></strong><span></span>";
+    statusEl.firstChild.textContent = a;
+    statusEl.lastChild.textContent = b;
+  }
+
+  function render(){
+    document.body.classList.toggle("preview", preview);
+    var t = today();
+    grid.innerHTML = "";
+    ORDER.forEach(function(day, idx){
+      var d = DAYS[day-1];
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "door";
+      b.dataset.day = day;
+      var isUn = unlocked(day);
+      b.classList.add(isUn ? "unlocked" : "locked");
+      if(isUn && opened.indexOf(day)>-1) b.classList.add("open");
+      if(t.y===YEAR && t.m===12 && t.d===day) b.classList.add("today");
+      b.setAttribute("aria-label", "Okienko " + day + (isUn ? "" : ", zatiaľ zamknuté"));
+      b.innerHTML =
+        '<span class="inside">' + ICONS[d.i] + '<small></small></span>' +
+        '<span class="leaf" style="--leaf:' + LEAVES[idx%3] + '"><span class="num">' + day + '</span><span class="lock">' + ICONS.lock + '</span></span>';
+      b.querySelector("small").textContent = d.t;
+      grid.appendChild(b);
+    });
+    renderStatus();
+  }
+
+  /* Toast */
+  var toastEl = document.getElementById("toast"), toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2400);
+  }
+
+  /* Sheet */
+  var backdrop = document.getElementById("backdrop"), lastDoor = null;
+  function openSheet(day){
+    var d = DAYS[day-1];
+    document.getElementById("sheetDate").textContent = day + ". december";
+    var chip = document.getElementById("sheetChip");
+    chip.textContent = d.t;
+    chip.className = "chip" + (d.t==="Bonus"||d.t==="Finále" ? " bonus" : (d.i==="gift" ? " gift" : ""));
+    document.getElementById("sheetTitle").textContent = d.h;
+    document.getElementById("sheetText").textContent = d.x;
+    var tip = document.getElementById("sheetTip");
+    tip.textContent = d.tip || "";
+    tip.style.display = d.tip ? "" : "none";
+    var hc = document.getElementById("sheetHc");
+    if(d.hc){
+      var m = d.hc.match(/^Hardcore:\s*(.*)$/);
+      hc.innerHTML = m ? "<b>HARDCORE +1 bod</b><br>" : "";
+      hc.appendChild(document.createTextNode(m ? m[1] : d.hc));
+      hc.style.display = "";
+    } else { hc.style.display = "none"; }
+    var pts = document.getElementById("sheetPts");
+    pts.textContent = (d.p===1 ? "+1 bod" : "+" + d.p + " body");
+    pts.style.display = d.p ? "" : "none";
+    document.getElementById("howto").style.display = d.p ? "" : "none";
+    backdrop.classList.add("show");
+    document.getElementById("closeBtn").focus();
+  }
+  function closeSheet(){
+    backdrop.classList.remove("show");
+    if(lastDoor) lastDoor.focus();
+  }
+  document.getElementById("closeBtn").addEventListener("click", closeSheet);
+  backdrop.addEventListener("click", function(e){ if(e.target===backdrop) closeSheet(); });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape" && backdrop.classList.contains("show")) closeSheet(); });
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var txt = "@coch_big @ant_fitgym @hybrid_coaching_sk #AntAdvent";
+    try{
+      navigator.clipboard.writeText(txt).then(function(){ toast("Skopírované, vlož to do stories"); }, function(){ toast("Kopírovanie nefunguje, prepíš to ručne"); });
+    }catch(e){ toast("Kopírovanie nefunguje, prepíš to ručne"); }
+  });
+
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  grid.addEventListener("click", function(e){
+    var b = e.target.closest(".door");
+    if(!b) return;
+    var day = parseInt(b.dataset.day,10);
+    lastDoor = b;
+    if(!unlocked(day)){
+      b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+      toast("Okienko " + day + " sa otvorí " + day + ". decembra");
+      return;
+    }
+    if(b.classList.contains("open")){ openSheet(day); return; }
+    b.classList.add("open");
+    if(opened.indexOf(day)<0){ opened.push(day); save("antAdventOpened", opened); }
+    var r = b.getBoundingClientRect();
+    burst(r.left + r.width/2, r.top + r.height/2);
+    setTimeout(function(){ openSheet(day); }, reduce ? 0 : 700);
+  });
+
+  /* Preview mode: 5 taps on logo */
+  var taps = 0, tapTimer;
+  document.getElementById("logo").addEventListener("click", function(){
+    taps++;
+    clearTimeout(tapTimer);
+    tapTimer = setTimeout(function(){ taps = 0; }, 1500);
+    if(taps>=5){ taps = 0; setPreview(!preview); }
+  });
+  function setPreview(on){
+    preview = on; save("antAdventPreview", on); render();
+    toast(on ? "Náhľad zapnutý: vidíš všetky okienka" : "Náhľad vypnutý");
+  }
+  document.getElementById("previewOffBtn").addEventListener("click", function(){ setPreview(false); });
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    opened = []; save("antAdventOpened", opened); render(); toast("Všetky okienka sú znova zatvorené");
+  });
+
+  /* Snow */
+  var sc = document.getElementById("snow"), sx = sc.getContext("2d"), flakes = [], W = 0, H = 0, dpr = 1;
+  function size(){
+    dpr = Math.min(window.devicePixelRatio||1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    [sc, cc].forEach(function(c){ c.width = W*dpr; c.height = H*dpr; c.style.width = W+"px"; c.style.height = H+"px"; });
+  }
+  var cc = document.getElementById("confetti"), cx = cc.getContext("2d");
+  size();
+  window.addEventListener("resize", size);
+  for(var i=0;i<80;i++){
+    flakes.push({x:Math.random(), y:Math.random(), r:Math.random()*2.2+0.6, s:Math.random()*0.35+0.15, w:Math.random()*Math.PI*2});
+  }
+  function snow(){
+    sx.setTransform(dpr,0,0,dpr,0,0);
+    sx.clearRect(0,0,W,H);
+    sx.fillStyle = "rgba(243,246,248,.75)";
+    flakes.forEach(function(f){
+      f.y += f.s/H*2.2; f.w += 0.01;
+      if(f.y>1.02){ f.y = -0.02; f.x = Math.random(); }
+      var px = f.x*W + Math.sin(f.w)*14;
+      sx.beginPath(); sx.arc(px, f.y*H, f.r, 0, Math.PI*2); sx.fill();
+    });
+    requestAnimationFrame(snow);
+  }
+  if(!reduce) requestAnimationFrame(snow);
+
+  /* Confetti burst */
+  var bits = [], running = false;
+  var COLORS = ["#e2b24f","#f3f6f8","#d0574f","#3fa37f","#f6d78d"];
+  function burst(x, y){
+    if(reduce) return;
+    for(var i=0;i<70;i++){
+      var a = Math.random()*Math.PI*2, v = Math.random()*7+3;
+      bits.push({x:x, y:y, vx:Math.cos(a)*v, vy:Math.sin(a)*v-4, s:Math.random()*5+3, rot:Math.random()*6, vr:(Math.random()-.5)*0.4, c:COLORS[i%COLORS.length], life:1});
+    }
+    if(!running){ running = true; requestAnimationFrame(tick); }
+  }
+  function tick(){
+    cx.setTransform(dpr,0,0,dpr,0,0);
+    cx.clearRect(0,0,W,H);
+    bits.forEach(function(b){
+      b.vy += 0.28; b.vx *= 0.985; b.x += b.vx; b.y += b.vy; b.rot += b.vr; b.life -= 0.012;
+      cx.save(); cx.globalAlpha = Math.max(b.life,0); cx.translate(b.x,b.y); cx.rotate(b.rot);
+      cx.fillStyle = b.c; cx.fillRect(-b.s/2, -b.s/4, b.s, b.s/2); cx.restore();
+    });
+    bits = bits.filter(function(b){ return b.life>0 && b.y<H+40; });
+    if(bits.length){ requestAnimationFrame(tick); } else { running = false; cx.clearRect(0,0,W,H); }
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /dakujeme.html
+Disallow: /advent.html
 
 Sitemap: https://hybrid-coaching.sk/sitemap.xml
