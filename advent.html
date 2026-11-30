@@ -206,7 +206,7 @@ footer b{color:var(--snow)}
     <div class="steps">
       <div class="step"><b>1</b><p><strong>Otvor okienko.</strong> Každý deň od 1. do 24. decembra sa otvorí jedno nové.</p></div>
       <div class="step"><b>2</b><p><strong>Splň výzvu a natoč ju.</strong> Bez videa sa výzva neráta.</p></div>
-      <div class="step"><b>3</b><p><strong>Ukáž video trénerovi</strong> alebo ho pošli do spoločnej skupiny, nech motivuješ aj ostatných.</p></div>
+      <div class="step"><b>3</b><p><strong>Ukáž video trénerovi</strong> alebo ho pošli do spoločnej skupiny. Za story s <span class="tags">@coch_big #cochbigadvent</span> máš bod navyše.</p></div>
     </div>
   </section>
 
@@ -227,7 +227,8 @@ footer b{color:var(--snow)}
       <li>Výzva je pre klientov, ktorí chodia na osobné tréningy s Tomášom.</li>
       <li>Od 1. do 24. decembra sa každý deň otvorí nové okienko s jednou výzvou.</li>
       <li>Každú výzvu si natoč. Video ukáž trénerovi alebo ho pošli do spoločnej skupiny, aby si motivoval aj ostatných. Bez videa sa výzva neráta.</li>
-      <li>Za každú splnenú výzvu dostaneš 1 bod. Spolu môžeš získať 24 bodov.</li>
+      <li>Za každú splnenú výzvu dostaneš 1 bod.</li>
+      <li><b>Bod navyše:</b> keď video alebo fotku z výzvy zdieľaš v IG story, označíš <b>@coch_big</b> a pridáš hashtag <b>#cochbigadvent</b>, dostaneš za túto výzvu +1 bod. Spolu tak môžeš získať až 48 bodov.</li>
       <li>Zmeškané výzvy môžeš dohnať, najneskôr do 24. decembra do 14:00.</li>
       <li>Pri cvikoch so 100 opakovaniami si ich môžeš rozdeliť do sérií počas dňa.</li>
       <li>Výzvy na strojoch (bežecký pás, veslovací trenažér, stairmaster, rotoped, airbike, SkiErg) sprav vo fitku a natoč aj displej stroja.</li>
@@ -236,7 +237,7 @@ footer b{color:var(--snow)}
       <li>Cvič v rámci svojich možností. Keď niečo bolí, prestaň. Žiadny bod za to nestojí.</li>
       <li>Víťazov vyhlásim 24. decembra večer v skupine. Ceny si vyzdvihneš na recepcii Ant Fitgym.</li>
     </ol>
-    <p class="note">Chceš sa pochváliť aj na Instagrame? Označ @coch_big, @ant_fitgym a @hybrid_coaching_sk a pridaj #AntAdvent. Je to dobrovoľné. Ceny nie je možné vymeniť za peniaze.</p>
+    <p class="note">Story s označením @coch_big a #cochbigadvent je dobrovoľná, ale dáva bod navyše. Ceny nie je možné vymeniť za peniaze.</p>
   </section>
 
   <footer>
@@ -257,7 +258,7 @@ footer b{color:var(--snow)}
     <div class="howto" id="howto">
       <p><strong style="color:var(--snow)">Natoč video</strong> a ukáž ho trénerovi alebo ho pošli do spoločnej skupiny.</p>
       <div class="row">
-        <span class="tags" style="font-size:13px;font-weight:700;color:var(--muted)">Na IG dobrovoľne: @coch_big @ant_fitgym @hybrid_coaching_sk #AntAdvent</span>
+        <span class="tags" style="font-size:13px;font-weight:700;color:var(--muted)">+1 bod navyše za IG story: @coch_big #cochbigadvent</span>
         <button class="btn" type="button" id="copyBtn">Kopírovať</button>
       </div>
     </div>
@@ -412,7 +413,7 @@ footer b{color:var(--snow)}
   document.addEventListener("keydown", function(e){ if(e.key==="Escape" && backdrop.classList.contains("show")) closeSheet(); });
 
   document.getElementById("copyBtn").addEventListener("click", function(){
-    var txt = "@coch_big @ant_fitgym @hybrid_coaching_sk #AntAdvent";
+    var txt = "@coch_big #cochbigadvent";
     try{
       navigator.clipboard.writeText(txt).then(function(){ toast("Skopírované, vlož to do stories"); }, function(){ toast("Kopírovanie nefunguje, prepíš to ručne"); });
     }catch(e){ toast("Kopírovanie nefunguje, prepíš to ručne"); }
