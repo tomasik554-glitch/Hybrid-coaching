@@ -442,7 +442,7 @@ details p{animation:fadeIn .4s ease}
       <p class="lead reveal">Žiadne PDF, ktoré sa stratia v galérii. Tréningy, strava aj progres máš v jednej appke, ktorú sme vyvinuli pre našich klientov.</p>
       <div class="stores reveal">
         <a class="store" href="https://apps.apple.com/app/hybrid-coach-health-fitness/id6825467379" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><small>Stiahni v</small>App Store</span></a>
-        <a class="store" data-store="Google Play" href="https://app.hybrid-coaching.sk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5v17L19 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span><small>Android • appka čoskoro</small>Google Play</span></a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=sk.antfitgym.antlog" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5v17L19 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span><small>Stiahni na</small>Google Play</span></a>
       </div>
     </div>
     <div class="shots">
@@ -666,9 +666,6 @@ if(hp&&hero)hero.addEventListener('mousemove',function(e){var r=hero.getBounding
 document.querySelectorAll('.card').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();
  c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
 })();
-(function(){var t=document.querySelector('.toast'),h;
-document.querySelectorAll('.store').forEach(function(b){b.addEventListener('click',function(){
- t.textContent='Appka na Google Play bude čoskoro. Zatiaľ ti otvárame webovú verziu app.hybrid-coaching.sk';t.classList.add('show');clearTimeout(h);h=setTimeout(function(){t.classList.remove('show')},4000)})})})();
 (function(){var m={beginner:'Hybrid Beginner (180 €)',intermediate:'Hybrid Intermediate (129 €)',advanced:'Hybrid Advanced (99 €)',online:'Online Coaching (89 €)'};
 try{var q=new URLSearchParams(location.search),k=q.get('plan'),sel=document.getElementById('f-balik');if(k&&m[k]&&sel)sel.value=m[k];
 var z=q.get('zdroj')||q.get('from'),zs=document.getElementById('f-zdroj');if(z==='antfitgym'&&zs)zs.value='Ant Fitgym';}catch(e){}})();
