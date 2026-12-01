@@ -138,6 +138,17 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,6vw,34px);let
 footer{text-align:center;color:var(--muted);font-size:13px;display:grid;gap:4px;padding-top:8px;border-top:1px solid var(--line)}
 footer b{color:var(--snow)}
 
+
+/* Leaderboard */
+.board{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.board li{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:12px 16px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line)}
+.board li.top{border-color:var(--gold-soft)}
+.board li.r1{border-color:var(--gold);background:linear-gradient(100deg,rgba(226,178,79,.16),var(--bg-2) 60%)}
+.board .rank{font-family:var(--display);font-size:24px;color:var(--gold);text-align:center;line-height:1}
+.board .who{font-weight:700;overflow-wrap:anywhere}
+.board .pts{font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums;color:var(--snow)}
+.board .pts small{font-family:var(--body);font-size:12px;color:var(--muted);margin-left:4px}
+.board-empty{color:var(--muted);margin:0;padding:14px 16px;border-radius:12px;border:1px dashed var(--line)}
 /* Sheet */
 .backdrop{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:rgba(3,8,12,.72);padding:0}
 .backdrop.show{display:flex}
@@ -193,6 +204,13 @@ footer b{color:var(--snow)}
 
 
   <div class="grid" id="grid" aria-label="Okienka adventného kalendára"></div>
+
+  <section aria-labelledby="h-board">
+    <h2 id="h-board">Priebežné poradie</h2>
+    <ol class="board" id="board"></ol>
+    <p class="board-empty" id="boardEmpty">Načítavam poradie…</p>
+    <p class="note">Body dopĺňa tréner priebežne. Prvých 5 miest vyhráva.</p>
+  </section>
 
   <section aria-labelledby="h-how">
     <h2 id="h-how">Ako sa zapojiť</h2>
@@ -458,6 +476,49 @@ footer b{color:var(--snow)}
     bits = bits.filter(function(b){ return b.life>0 && b.y<H+40; });
     if(bits.length){ requestAnimationFrame(tick); } else { running = false; cx.clearRect(0,0,W,H); }
   }
+
+  /* Leaderboard from Google Sheet */
+  var SHEET = "https://docs.google.com/spreadsheets/d/1OlOVb2GRXUx_t8rGfoub6G3CW7PYiUwe5ra3w6Ycc7s/gviz/tq?tqx=out:csv&range=A1:B200";
+  function parseCSV(txt){
+    var rows = [], row = [], cur = "", q = false;
+    for(var i=0;i<txt.length;i++){
+      var c = txt[i];
+      if(q){ if(c==='"'){ if(txt[i+1]==='"'){ cur+='"'; i++; } else q=false; } else cur+=c; }
+      else if(c==='"') q=true;
+      else if(c===','){ row.push(cur); cur=""; }
+      else if(c==='\n'){ row.push(cur); rows.push(row); row=[]; cur=""; }
+      else if(c!=='\r') cur+=c;
+    }
+    if(cur!=="" || row.length){ row.push(cur); rows.push(row); }
+    return rows;
+  }
+  function bodWord(n){ return n===1?"bod":(n>=2&&n<=4?"body":"bodov"); }
+  function loadBoard(){
+    var list = document.getElementById("board"), empty = document.getElementById("boardEmpty");
+    fetch(SHEET + "&t=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.text(); }).then(function(txt){
+      var people = parseCSV(txt).slice(1).map(function(r){
+        return {n:(r[0]||"").trim(), p:parseFloat(String(r[1]||"0").replace(",", ".")) || 0};
+      }).filter(function(x){ return x.n; });
+      people.sort(function(a,b){ return b.p - a.p || a.n.localeCompare(b.n, "sk"); });
+      list.innerHTML = "";
+      if(!people.length){ empty.textContent = "Poradie sa zobrazí, keď pribudnú prvé body."; empty.style.display = ""; return; }
+      empty.style.display = "none";
+      var rank = 0, last = null;
+      people.forEach(function(x, i){
+        if(x.p !== last){ rank = i + 1; last = x.p; }
+        var li = document.createElement("li");
+        if(rank<=5) li.className = "top" + (rank===1 ? " r1" : "");
+        li.innerHTML = '<span class="rank"></span><span class="who"></span><span class="pts"></span>';
+        li.querySelector(".rank").textContent = rank + ".";
+        li.querySelector(".who").textContent = x.n;
+        var pts = li.querySelector(".pts");
+        pts.textContent = x.p;
+        var sm = document.createElement("small"); sm.textContent = bodWord(x.p); pts.appendChild(sm);
+        list.appendChild(li);
+      });
+    }).catch(function(){ empty.textContent = "Poradie sa nepodarilo načítať. Skús stránku obnoviť."; empty.style.display = ""; });
+  }
+  loadBoard();
 
   render();
   function useTime(serverMs){
